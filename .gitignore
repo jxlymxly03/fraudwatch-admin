@@ -1,0 +1,59 @@
+##############################
+# Maven
+##############################
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+.mvn/wrapper/MavenWrapperDownloader.java
+
+##############################
+# Java
+##############################
+*.class
+*.war
+*.jar
+*.log
+
+##############################
+# IntelliJ IDEA
+##############################
+.idea/
+*.iml
+*.iws
+*.ipr
+
+##############################
+# VS Code
+##############################
+.vscode/
+
+##############################
+# Eclipse
+##############################
+.project
+.classpath
+.settings/
+
+##############################
+# OS Files
+##############################
+.DS_Store
+Thumbs.db
+
+##############################
+# Tomcat / Local Deployment
+##############################
+/tomcat/
+/apache-tomcat*/ 
+**/webapps/**      # NEVER commit deployed WARs
+**/logs/**
+**/temp/**
+**/work/**
+
+##############################
+# Environment / Secrets
+##############################
+*.env
+*.local
+application.properties
+hibernate.cfg.xml
