@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC
+          "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+          "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+
+    <form-beans>
+        <form-bean name="loginForm"
+                   type="com.melly.fraudwatch.auth.LoginForm"/>
+    </form-beans>
+
+    <message-resources parameter="ApplicationResources"/>
+
+    <!-- Global forwards now point to ACTIONS, not JSPs under WEB-INF -->
+    <global-forwards>
+        <forward name="login" path="/login.do"/>
+        <forward name="dashboard" path="/dashboard.do"/>
+    </global-forwards>
+
+    <action-mappings>
+
+        <!-- Login -->
+        <action path="/login"
+                type="com.melly.fraudwatch.auth.LoginAction"
+                name="loginForm"
+                scope="request"
+                input="/WEB-INF/jsp/login.jsp"
+                validate="true">
+            <!-- success: redirect to dashboard action -->
+            <forward name="success" path="/dashboard.do" redirect="true"/>
+            <!-- failure: server-side forward back to JSP -->
+            <forward name="failure" path="/WEB-INF/jsp/login.jsp"/>
+        </action>
+
+        <!-- Logout: redirect to login.do (NOT the JSP path) -->
+        <action path="/logout"
+                type="com.melly.fraudwatch.auth.LogoutAction"
+                scope="request"
+                validate="false">
+            <forward name="success" path="/login.do" redirect="true"/>
+        </action>
+
+        <!-- Dashboard: if not logged in, redirect to login.do -->
+        <action path="/dashboard"
+                type="com.melly.fraudwatch.auth.DashboardAction"
+                scope="request"
+                validate="false">
+            <forward name="success" path="/WEB-INF/jsp/dashboard.jsp"/>
+            <forward name="login" path="/login.do" redirect="true"/>
+        </action>
+
+    </action-mappings>
+</struts-config>

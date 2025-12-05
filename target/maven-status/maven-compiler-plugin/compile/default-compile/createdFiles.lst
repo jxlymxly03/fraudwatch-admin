@@ -1,0 +1,16 @@
+com\melly\fraudwatch\fraud\IpGeoService$GeoResult.class
+com\melly\fraudwatch\persistence\LoginEventDao.class
+com\melly\fraudwatch\fraud\IpGeoService.class
+com\melly\fraudwatch\model\LoginEvent.class
+com\melly\fraudwatch\audit\KafkaAuditProducer.class
+com\melly\fraudwatch\AppContextListener.class
+com\melly\fraudwatch\auth\LoginAction.class
+com\melly\fraudwatch\model\User.class
+com\melly\fraudwatch\persistence\UserDao.class
+com\melly\fraudwatch\util\IpAddressUtils.class
+com\melly\fraudwatch\auth\DashboardAction.class
+com\melly\fraudwatch\fraud\SuspiciousLoginEvaluator.class
+com\melly\fraudwatch\auth\LoginForm.class
+com\melly\fraudwatch\auth\LogoutAction.class
+com\melly\fraudwatch\persistence\HibernateUtil.class
+com\melly\fraudwatch\persistence\Bootstrap.class
